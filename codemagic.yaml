@@ -1,19 +1,19 @@
 workflows:
   ios-workflow:
-    name: Under the Woubine Sky
+    name: Cops, Cuffs & Crooks
     max_build_duration: 120
     instance_type: mac_mini_m2
     integrations:
-      app_store_connect: UnderTheWoubineSkyAPIKey
+      app_store_connect: CopsCuffsAndCrooksAPIKey
     environment:
       ios_signing:
         distribution_type: app_store
-        bundle_identifier: com.UnderTheWoubineSky
+        bundle_identifier: com.CopsCuffsAndCrooks
       vars:
-        BUNDLE_ID: com.UnderTheWoubineSky
-        XCODE_WORKSPACE: UnderTheWoudbineSky.xcworkspace
-        XCODE_SCHEME: UnderTheWoudbineSky
-        APP_STORE_APPLE_ID: 6753717061
+        BUNDLE_ID: com.CopsCuffsAndCrooks
+        XCODE_WORKSPACE: CopsCuffsAndCrooks.xcworkspace
+        XCODE_SCHEME: CopsCuffsAndCrooks
+        APP_STORE_APPLE_ID: 6754281067
     scripts:
       - name: Install npm dependencies
         script: |
@@ -44,4 +44,4 @@ workflows:
       app_store_connect:
         auth: integration
         submit_to_app_store: true
-        copyright: Under the Woubine Sky 2025
+        copyright: Cops, Cuffs & Crooks 2025
