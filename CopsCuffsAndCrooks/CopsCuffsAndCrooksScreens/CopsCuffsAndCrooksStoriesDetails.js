@@ -1,6 +1,7 @@
 import {
   Alert,
   Image,
+  Platform,
   Share,
   StyleSheet,
   Text,
@@ -16,7 +17,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const CopsCuffsAndCrooksStoriesDetails = ({ route }) => {
   const navigation = useNavigation();
-  const story = route.params;
+  const { story, selectedScreen } = route.params;
   const [toggleCopsnCuffsIcon, setToggleCopsnCuffsIcon] = useState(false);
   const { delCopsnCuffsStory, getCopsnCuffsStories, saveCopsnCuffsStory } =
     useStore();
@@ -70,10 +71,25 @@ ${story.copsncuffssubtitle}
           >
             <Image source={require('../../assets/images/copsncuffsback.png')} />
           </TouchableOpacity>
-          <Image
-            source={require('../../assets/images/copsncuffsscrlog.png')}
-            style={{ marginBottom: 20 }}
-          />
+          {Platform.OS === 'android' ? (
+            <Text
+              style={{
+                marginTop: 20,
+                fontSize: 24,
+                fontWeight: '600',
+                color: '#FBFC3A',
+                textAlign: 'center',
+                marginBottom: 20,
+              }}
+            >
+              {selectedScreen === 'saved' ? 'Saved' : 'Stories'}
+            </Text>
+          ) : (
+            <Image
+              source={require('../../assets/images/copsncuffsscrlog.png')}
+              style={{ marginBottom: 20 }}
+            />
+          )}
 
           <View style={styles.copsncuffstimecnt}>
             <LinearGradient
@@ -100,6 +116,7 @@ ${story.copsncuffssubtitle}
                     flexDirection: 'row',
                     gap: 20,
                     alignSelf: 'flex-end',
+                    zIndex: 100,
                   }}
                 >
                   <TouchableOpacity
@@ -132,7 +149,7 @@ ${story.copsncuffssubtitle}
       </CopsCuffsAndCrooksLayout>
       <Image
         source={require('../../assets/images/copsncuffsstoriesim.png')}
-        style={{ position: 'absolute', bottom: -30, left: 0 }}
+        style={{ position: 'absolute', bottom: -30, left: -80 }}
       />
     </>
   );
@@ -150,6 +167,7 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: '800',
     color: '#fff',
+    textAlign: 'center',
   },
   copsncuffsdescr: {
     fontSize: 20,

@@ -1,4 +1,11 @@
-import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import {
+  Image,
+  Platform,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import CopsCuffsAndCrooksLayout from '../CopsCuffsAndCrooksComponents/CopsCuffsAndCrooksLayout';
 import LinearGradient from 'react-native-linear-gradient';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
@@ -153,8 +160,14 @@ const CopsCuffsAndCrooksHome = () => {
         <Image source={require('../../assets/images/copsncuffssett.png')} />
       </TouchableOpacity>
       <View style={styles.copsncuffscontainer}>
-        <Image source={require('../../assets/images/copsncuffshmlogo.png')} />
-
+        {Platform.OS === 'android' ? (
+          <Image
+            source={require('../../assets/images/andricon.png')}
+            style={{ width: 220, height: 200 }}
+          />
+        ) : (
+          <Image source={require('../../assets/images/copsncuffshmlogo.png')} />
+        )}
         <View style={styles.copsncuffstimecnt}>
           <LinearGradient
             colors={['#5D0056', '#440052']}
@@ -291,7 +304,7 @@ const styles = StyleSheet.create({
   copsncuffscontainer: {
     flex: 1,
     alignItems: 'center',
-    marginTop: 30,
+    marginTop: 20,
     paddingBottom: 40,
   },
   copsncuffsskpbtn: {

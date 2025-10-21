@@ -1,4 +1,11 @@
-import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import {
+  Image,
+  Platform,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import CopsCuffsAndCrooksLayout from '../CopsCuffsAndCrooksComponents/CopsCuffsAndCrooksLayout';
 import LinearGradient from 'react-native-linear-gradient';
 import { useEffect, useState } from 'react';
@@ -12,7 +19,7 @@ const CopsCuffsAndCrooksOnboard = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsVisibleOnboardScreen(true);
-    }, 2500);
+    }, 2000);
 
     return () => clearTimeout(timer);
   }, []);
@@ -29,9 +36,16 @@ const CopsCuffsAndCrooksOnboard = () => {
             <Image source={require('../../assets/images/copsncuffsskip.png')} />
           </TouchableOpacity>
           <View style={styles.copsncuffscontainer}>
-            <Image
-              source={require('../../assets/images/copsncuffsonblog.png')}
-            />
+            {Platform.OS === 'android' ? (
+              <Image
+                source={require('../../assets/images/andricon.png')}
+                style={{ width: 220, height: 200 }}
+              />
+            ) : (
+              <Image
+                source={require('../../assets/images/copsncuffsonblog.png')}
+              />
+            )}
             <Text style={styles.copsncuffstitle}>
               {copsnCuffsCurrScreenSlide === 0 &&
                 'Hey rookie! The city’s full of sneaky crooks — and we’ve got work to do!'}
@@ -103,9 +117,16 @@ const CopsCuffsAndCrooksOnboard = () => {
         <View
           style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}
         >
-          <Image
-            source={require('../../assets/images/copsncuffsloaderlogo.png')}
-          />
+          {Platform.OS === 'android' ? (
+            <Image
+              source={require('../../assets/images/andricon.png')}
+              style={{ width: 250, height: 250 }}
+            />
+          ) : (
+            <Image
+              source={require('../../assets/images/copsncuffsloaderlogo.png')}
+            />
+          )}
         </View>
       )}
     </CopsCuffsAndCrooksLayout>

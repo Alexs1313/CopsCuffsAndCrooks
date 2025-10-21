@@ -283,9 +283,16 @@ export default function CopsCuffsAndCrooksGame() {
     <CopsCuffsAndCrooksLayout>
       {!!copsnCuffsGameOver ? (
         <View style={{ paddingTop: 60, alignItems: 'center' }}>
-          <Image
-            source={require('../../assets/images/copsncuffsgameres.png')}
-          />
+          {Platform.OS === 'android' ? (
+            <Image
+              source={require('../../assets/images/andricon.png')}
+              style={{ width: 180, height: 160 }}
+            />
+          ) : (
+            <Image
+              source={require('../../assets/images/copsncuffshmlogo.png')}
+            />
+          )}
           <Text style={styles.copsnCuffsBestTimeres}>
             {copsnCuffsFormatMs(copsnCuffsGameOver.timeMs)}
           </Text>
@@ -571,7 +578,7 @@ const styles = StyleSheet.create({
     fontSize: 52,
     fontWeight: '900',
     color: '#FBFC3A',
-    marginTop: 69,
+    marginTop: 45,
     marginBottom: 47,
   },
   copsncuffstimecnt: {

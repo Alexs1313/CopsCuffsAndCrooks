@@ -90,10 +90,25 @@ const CopsCuffsAndCrooksSettings = () => {
           >
             <Image source={require('../../assets/images/copsncuffsback.png')} />
           </TouchableOpacity>
-          <Image
-            source={require('../../assets/images/copsncuffsscrlog.png')}
-            style={{ marginBottom: 20 }}
-          />
+          {Platform.OS === 'android' ? (
+            <Text
+              style={{
+                marginTop: 20,
+                fontSize: 24,
+                fontWeight: '600',
+                color: '#FBFC3A',
+                textAlign: 'center',
+                marginBottom: 20,
+              }}
+            >
+              Settings
+            </Text>
+          ) : (
+            <Image
+              source={require('../../assets/images/copsncuffsscrlog.png')}
+              style={{ marginBottom: 20 }}
+            />
+          )}
         </View>
         <View style={{ paddingHorizontal: 40, marginTop: 30 }}>
           {Platform.OS === 'ios' && (
@@ -149,7 +164,7 @@ const CopsCuffsAndCrooksSettings = () => {
           </View>
         </View>
 
-        <TouchableOpacity style={styles.copsncuffstimecnt} activeOpacity={0.7}>
+        <View style={styles.copsncuffstimecnt}>
           <LinearGradient
             colors={['#5D0056', '#440052']}
             style={{
@@ -193,7 +208,7 @@ const CopsCuffsAndCrooksSettings = () => {
               </View>
             </View>
           </LinearGradient>
-        </TouchableOpacity>
+        </View>
       </View>
     </CopsCuffsAndCrooksLayout>
   );

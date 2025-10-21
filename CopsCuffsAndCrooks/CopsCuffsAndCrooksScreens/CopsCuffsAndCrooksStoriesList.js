@@ -1,5 +1,6 @@
 import {
   Image,
+  Platform,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -160,10 +161,26 @@ const CopsCuffsAndCrooksStoriesList = ({ selectedScreen }) => {
           >
             <Image source={require('../../assets/images/copsncuffsback.png')} />
           </TouchableOpacity>
-          <Image
-            source={require('../../assets/images/copsncuffsscrlog.png')}
-            style={{ marginBottom: 20 }}
-          />
+
+          {Platform.OS === 'android' ? (
+            <Text
+              style={{
+                marginTop: 20,
+                fontSize: 24,
+                fontWeight: '600',
+                color: '#FBFC3A',
+                textAlign: 'center',
+                marginBottom: 20,
+              }}
+            >
+              {selectedScreen === 'saved' ? 'Saved' : 'Stories'}
+            </Text>
+          ) : (
+            <Image
+              source={require('../../assets/images/copsncuffsscrlog.png')}
+              style={{ marginBottom: 20 }}
+            />
+          )}
 
           {storiesList.map((story, index) => (
             <TouchableOpacity
@@ -171,7 +188,10 @@ const CopsCuffsAndCrooksStoriesList = ({ selectedScreen }) => {
               activeOpacity={0.7}
               key={index}
               onPress={() =>
-                navigation.navigate('CopsCuffsAndCrooksStoriesDetails', story)
+                navigation.navigate('CopsCuffsAndCrooksStoriesDetails', {
+                  story,
+                  selectedScreen,
+                })
               }
             >
               <LinearGradient
@@ -183,13 +203,13 @@ const CopsCuffsAndCrooksStoriesList = ({ selectedScreen }) => {
                 <View
                   style={{
                     padding: 20,
-                    alignItems: isLandscape ? 'center' : 'flex-start', // ⬅ центрируем во View
+                    alignItems: isLandscape ? 'center' : 'flex-start',
                   }}
                 >
                   <Text
                     style={[
                       styles.copsncuffsbesttime,
-                      { textAlign: isLandscape ? 'center' : 'left' }, // ⬅ центрируем текст
+                      { textAlign: isLandscape ? 'center' : 'left' },
                     ]}
                   >
                     {story.copsncuffstitle}
